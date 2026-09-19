@@ -539,7 +539,7 @@ class KeywordsDialog(qtw.QDialog):
         if not item:
             item = win.item(0)
         item.setSelected(True)
-        win.setFocus(True)
+        win.setFocus()
 
     def moveitem(self, fromlist, tolist):
         """trefwoord verplaatsen van de ene lijst naar de andere

@@ -303,7 +303,7 @@ class MainWindow(wx.Frame):
 
     def editor_text_was_changed(self):
         "return the editor's state"
-        return self.editor.IsModified
+        return self.editor.IsModified()
 
     def copy_text_from_editor_to_activeitem(self):
         "transfer the editor's text to a treeitem"
@@ -470,6 +470,7 @@ class MainWindow(wx.Frame):
         with dialog.gui as dlg:
             ok = dlg.ShowModal() == wx.ID_OK
             data = dialog.confirm() if ok else None
+        self._dialog = dialog   # t.b.v. unittest
         return ok, data
 
     def get_text_from_user(self, prompt, default):
